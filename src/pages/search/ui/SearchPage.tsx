@@ -1,5 +1,6 @@
 import { useSearchParams } from 'react-router'
 import { BookList } from '@/entities/book'
+import { FavoriteButton } from '@/features/favorite-book'
 import { useInfiniteScroll } from '@/shared/lib'
 import { Button, CountText, NoData } from '@/shared/ui'
 import { useSearchBooks } from '../api/use-search-books'
@@ -67,7 +68,10 @@ export function SearchPage() {
       </div>
       {books.length > 0 ? (
         <div className="mt-9">
-          <BookList books={books} />
+          <BookList
+            books={books}
+            renderFavorite={(book) => <FavoriteButton book={book} />}
+          />
           <div className="mt-10 flex justify-center">{renderLoadMore()}</div>
         </div>
       ) : (

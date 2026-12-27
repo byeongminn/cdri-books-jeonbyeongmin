@@ -1,18 +1,19 @@
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import { ButtonLink } from '@/shared/ui'
 import type { Book } from '../model/book'
 
 interface BookDetailProps {
   book: Book
+  favoriteButton: ReactNode
 }
 
-export function BookDetail({ book }: BookDetailProps) {
+export function BookDetail({ book, favoriteButton }: BookDetailProps) {
   const [isCoverFailed, setIsCoverFailed] = useState(false)
   const hasDiscount = book.salePrice !== null
 
   return (
     <div className="flex pt-6 pr-4 pb-9.75 pl-13.5">
-      <div className="h-70 w-52.5 shrink-0 bg-light-gray">
+      <div className="relative h-70 w-52.5 shrink-0 bg-light-gray">
         {book.thumbnail && (
           <img
             src={isCoverFailed ? book.thumbnail : book.cover}
@@ -21,6 +22,7 @@ export function BookDetail({ book }: BookDetailProps) {
             className="size-full object-cover"
           />
         )}
+        <div className="absolute top-2 right-2 size-6">{favoriteButton}</div>
       </div>
 
       <div className="ml-8 w-90 pt-5">

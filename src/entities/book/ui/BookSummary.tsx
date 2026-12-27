@@ -1,14 +1,16 @@
+import type { ReactNode } from 'react'
 import { ButtonLink } from '@/shared/ui'
 import { getSellingPrice, type Book } from '../model/book'
 
 interface BookSummaryProps {
   book: Book
+  favoriteButton: ReactNode
 }
 
-export function BookSummary({ book }: BookSummaryProps) {
+export function BookSummary({ book, favoriteButton }: BookSummaryProps) {
   return (
     <div className="flex h-24.75 items-center pr-34.75 pl-12">
-      <div className="h-17 w-12 shrink-0 bg-light-gray">
+      <div className="relative h-17 w-12 shrink-0 bg-light-gray">
         {book.thumbnail && (
           <img
             src={book.thumbnail}
@@ -17,6 +19,7 @@ export function BookSummary({ book }: BookSummaryProps) {
             className="size-full object-cover"
           />
         )}
+        <div className="absolute top-0 right-0 size-4">{favoriteButton}</div>
       </div>
       <div className="ml-12 flex w-102 items-center gap-4">
         <h2 className="truncate text-title3 leading-6">{book.title}</h2>
