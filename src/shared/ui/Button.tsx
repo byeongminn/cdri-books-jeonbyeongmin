@@ -11,23 +11,47 @@ const SIZE_CLASS = {
   sm: 'h-9 px-2.5 text-body2',
 }
 
-interface ButtonProps extends ComponentProps<'button'> {
+interface ButtonStyleProps {
   variant?: keyof typeof VARIANT_CLASS
   size?: keyof typeof SIZE_CLASS
+  className?: string
 }
 
-export function Button({
+function getButtonClass({
   variant = 'primary',
   size = 'md',
-  type = 'button',
   className = '',
+}: ButtonStyleProps) {
+  return `inline-flex cursor-pointer items-center justify-center rounded-lg whitespace-nowrap disabled:cursor-not-allowed disabled:opacity-50 ${VARIANT_CLASS[variant]} ${SIZE_CLASS[size]} ${className}`
+}
+
+type ButtonProps = ComponentProps<'button'> & ButtonStyleProps
+
+export function Button({
+  variant,
+  size,
+  className,
+  type = 'button',
   ...props
 }: ButtonProps) {
   return (
     <button
       type={type}
-      className={`inline-flex cursor-pointer items-center justify-center rounded-lg whitespace-nowrap disabled:cursor-not-allowed disabled:opacity-50 ${VARIANT_CLASS[variant]} ${SIZE_CLASS[size]} ${className}`}
+      className={getButtonClass({ variant, size, className })}
       {...props}
     />
+  )
+}
+
+type ButtonLinkProps = ComponentProps<'a'> & ButtonStyleProps
+
+export function ButtonLink({
+  variant,
+  size,
+  className,
+  ...props
+}: ButtonLinkProps) {
+  return (
+    <a className={getButtonClass({ variant, size, className })} {...props} />
   )
 }

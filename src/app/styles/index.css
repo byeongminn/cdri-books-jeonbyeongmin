@@ -11,6 +11,7 @@
   --color-light-gray: #f2f4f6;
   --color-white: #ffffff;
   --color-black: #222222;
+  --color-divider: #d2d6da; /* 스타일 가이드에는 없고 책 목록의 구분선에 쓰인 색 */
 
   /* Text */
   --color-text-title: #1a1e27; /* 스타일 가이드에는 없고 페이지 제목에 쓰인 색 */
