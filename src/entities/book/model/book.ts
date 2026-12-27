@@ -4,6 +4,7 @@ export interface Book {
   authors: string[]
   contents: string
   thumbnail: string
+  cover: string
   url: string
   price: number
   salePrice: number | null
