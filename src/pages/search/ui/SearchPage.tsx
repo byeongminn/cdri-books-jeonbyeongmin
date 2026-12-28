@@ -1,14 +1,22 @@
-import { useSearchParams } from 'react-router'
+import { useLocation, useSearchParams } from 'react-router'
 import { BookList } from '@/entities/book'
 import { FavoriteButton } from '@/features/favorite-book'
 import { useInfiniteScroll } from '@/shared/lib'
 import { Button, CountText, NoData } from '@/shared/ui'
 import { useSearchBooks } from '../api/use-search-books'
+import {
+  parseSearchCondition,
+  toSearchParams,
+  type SearchCondition,
+} from '../model/search-condition'
+import { DetailSearch } from './DetailSearch'
 import { SearchBox } from './SearchBox'
 
 export function SearchPage() {
+  const location = useLocation()
   const [searchParams, setSearchParams] = useSearchParams()
-  const keyword = searchParams.get('keyword') ?? ''
+  const condition = parseSearchCondition(searchParams)
+  const { query, target } = condition
 
   const {
     data,
@@ -19,10 +27,13 @@ export function SearchPage() {
     isFetchingNextPage,
     isFetchNextPageError,
     fetchNextPage,
-  } = useSearchBooks(keyword)
+  } = useSearchBooks(condition)
   const books = data?.books ?? []
 
   const loadMoreRef = useInfiniteScroll(fetchNextPage)
+
+  const handleSearch = (nextCondition: SearchCondition) =>
+    setSearchParams(toSearchParams(nextCondition))
 
   const renderEmpty = () => {
     if (isLoading) {
@@ -56,11 +67,14 @@ export function SearchPage() {
   return (
     <>
       <h1 className="mb-7 text-title2 text-text-title">도서 검색</h1>
-      <SearchBox
-        key={keyword}
-        defaultKeyword={keyword}
-        onSearch={(keyword) => setSearchParams({ keyword })}
-      />
+      <div className="flex items-center gap-4">
+        <SearchBox
+          key={location.key}
+          defaultKeyword={target ? '' : query}
+          onSearch={(keyword) => handleSearch({ query: keyword })}
+        />
+        <DetailSearch condition={condition} onSearch={handleSearch} />
+      </div>
       <div className="mt-6 h-6">
         {!isLoading && !isLoadingError && (
           <CountText label="도서 검색 결과" count={data?.totalCount ?? 0} />
