@@ -25,14 +25,18 @@ export interface SearchBooksResponse {
   documents: BookDto[]
 }
 
+export type SearchBooksTarget = 'title' | 'person' | 'publisher'
+
 interface SearchBooksParams {
   query: string
+  target?: SearchBooksTarget
   page: number
   signal?: AbortSignal
 }
 
 export async function searchBooks({
   query,
+  target,
   page,
   signal,
 }: SearchBooksParams): Promise<SearchBooksResponse> {
@@ -41,6 +45,10 @@ export async function searchBooks({
     page: String(page),
     size: String(PAGE_SIZE),
   })
+
+  if (target) {
+    params.set('target', target)
+  }
 
   const response = await fetch(`${SEARCH_BOOKS_URL}?${params}`, {
     headers: {

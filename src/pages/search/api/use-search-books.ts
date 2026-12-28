@@ -1,5 +1,6 @@
 import { useInfiniteQuery, type InfiniteData } from '@tanstack/react-query'
 import { searchBooks, type SearchBooksResponse } from '@/shared/api'
+import type { SearchCondition } from '../model/search-condition'
 import { toBook } from './to-book'
 
 const STALE_TIME = 1000 * 60 * 5
@@ -14,11 +15,11 @@ function selectBooks({ pages }: InfiniteData<SearchBooksResponse, number>) {
   }
 }
 
-export function useSearchBooks(query: string) {
+export function useSearchBooks({ query, target }: SearchCondition) {
   return useInfiniteQuery({
-    queryKey: ['books', 'search', query],
+    queryKey: ['books', 'search', { query, target }],
     queryFn: ({ pageParam, signal }) =>
-      searchBooks({ query, page: pageParam, signal }),
+      searchBooks({ query, target, page: pageParam, signal }),
     initialPageParam: 1,
     getNextPageParam: ({ meta, documents }, _pages, lastPage) =>
       meta.is_end || documents.length === 0 ? undefined : lastPage + 1,
