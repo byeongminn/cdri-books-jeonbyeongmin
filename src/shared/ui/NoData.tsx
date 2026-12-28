@@ -1,4 +1,4 @@
-import iconBook from './icon-book.png'
+import iconBook from './icon-book.webp'
 
 interface NoDataProps {
   message: string
