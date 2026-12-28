@@ -14,7 +14,7 @@ export function BookList({ books, renderFavorite }: BookListProps) {
         <BookListItem
           key={book.isbn}
           book={book}
-          favoriteButton={renderFavorite(book)}
+          renderFavorite={renderFavorite}
         />
       ))}
     </ul>

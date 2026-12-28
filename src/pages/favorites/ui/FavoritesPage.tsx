@@ -1,10 +1,12 @@
 import { useState } from 'react'
-import { BookList } from '@/entities/book'
+import { BookList, type Book } from '@/entities/book'
 import { FavoriteButton, useFavoriteStore } from '@/features/favorite-book'
 import { useInfiniteScroll } from '@/shared/lib'
 import { CountText, NoData } from '@/shared/ui'
 
 const PAGE_SIZE = 10
+
+const renderFavorite = (book: Book) => <FavoriteButton book={book} />
 
 export function FavoritesPage() {
   const favorites = useFavoriteStore((state) => state.favorites)
@@ -22,7 +24,7 @@ export function FavoritesPage() {
         <div className="mt-9">
           <BookList
             books={favorites.slice(0, visibleCount)}
-            renderFavorite={(book) => <FavoriteButton book={book} />}
+            renderFavorite={renderFavorite}
           />
           {favorites.length > visibleCount && <div ref={loadMoreRef} />}
         </div>

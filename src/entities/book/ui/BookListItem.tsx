@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react'
+import { memo, useState, type ReactNode } from 'react'
 import type { Book } from '../model/book'
 import { BookDetail } from './BookDetail'
 import { BookSummary } from './BookSummary'
@@ -6,11 +6,16 @@ import { DetailToggleButton } from './DetailToggleButton'
 
 interface BookListItemProps {
   book: Book
-  favoriteButton: ReactNode
+  renderFavorite: (book: Book) => ReactNode
 }
 
-export function BookListItem({ book, favoriteButton }: BookListItemProps) {
+// 목록에 책이 추가될 때 기존 항목까지 다시 렌더링되지 않게 한다
+export const BookListItem = memo(function BookListItem({
+  book,
+  renderFavorite,
+}: BookListItemProps) {
   const [isOpen, setIsOpen] = useState(false)
+  const favoriteButton = renderFavorite(book)
 
   return (
     <li className="relative border-b border-divider">
@@ -27,4 +32,4 @@ export function BookListItem({ book, favoriteButton }: BookListItemProps) {
       </div>
     </li>
   )
-}
+})
